@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Educational Tutor - Learn with Gemini AI</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>🎓 AI Tutor</h1>
+                <span class="beta-badge">Powered by Gemini</span>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#courses" class="nav-link">Courses</a>
+                <a href="#tutor" class="nav-link">Tutor</a>
+                <a href="#profile" class="nav-link">Profile</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="loginBtn">Login</button>
+                <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section hero-section active">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Learn with AI-Powered 
+                        <span class="gradient-text">Personal Tutoring</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Get personalized step-by-step explanations in calculus, programming, 
+                        and more with our advanced Gemini AI tutor.
+                    </p>
+                    
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">🧠</span>
+                            <span>Personalized Learning</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">📚</span>
+                            <span>Step-by-step Guidance</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🎯</span>
+                            <span>Progress Tracking</span>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" id="getStartedBtn">
+                            Get Started Free
+                        </button>
+                        <button class="btn btn-outline btn-large" id="demoBtn">
+                            Try Demo
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="demo-chat-preview">
+                        <div class="chat-header">
+                            <span class="status-indicator"></span>
+                            <span>AI Tutor Active</span>
+                        </div>
+                        <div class="chat-messages">
+                            <div class="message user-message">
+                                "Can you explain derivatives?"
+                            </div>
+                            <div class="message ai-message">
+                                "I'd be happy to explain! Think of derivatives as the 'rate of change'..."
+                            </div>
+                        </div>
+                        <div class="typing-indicator">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="section courses-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">Available Courses</h2>
+                    <p class="section-subtitle">Master fundamental concepts with AI-guided learning</p>
+                </div>
+                
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Courses will be loaded dynamically -->
+                    <div class="course-card loading">
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-button"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutor Section -->
+        <section id="tutor" class="section tutor-section">
+            <div class="section-container">
+                <div class="tutor-container">
+                    <div class="tutor-sidebar">
+                        <div class="session-info">
+                            <h3>Current Session</h3>
+                            <div class="session-details">
+                                <div class="session-topic" id="sessionTopic">Select a course to start</div>
+                                <div class="session-progress" id="sessionProgress"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="course-selector">
+                            <label for="courseSelect">Course:</label>
+                            <select id="courseSelect" class="form-select">
+                                <option value="">Select a course...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="quick-actions">
+                            <button class="btn btn-outline btn-small" id="newSessionBtn">New Session</button>
+                            <button class="btn btn-outline btn-small" id="resumeSessionBtn">Resume</button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div class="tutor-status">
+                                <span class="status-dot" id="tutorStatus"></span>
+                                <span id="tutorStatusText">AI Tutor Ready</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="welcome-message">
+                                <div class="message ai-message">
+                                    <div class="message-content">
+                                        <p>👋 Hello! I'm your AI tutor powered by Gemini. I'm here to help you learn step by step.</p>
+                                        <p>Select a course from the sidebar and ask me anything!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="chat-input-wrapper">
+                                <textarea 
+                                    id="chatInput" 
+                                    class="chat-input" 
+                                    placeholder="Ask me anything about your studies..."
+                                    rows="1"
+                                ></textarea>
+                                <button class="send-btn" id="sendBtn" disabled>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section profile-section">
+            <div class="section-container">
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <span id="profileInitials">?</span>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profileName">Guest User</h2>
+                            <p id="profileEmail">Please log in to access your profile</p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-content">
+                        <div class="profile-stats">
+                            <div class="stat-card">
+                                <span class="stat-number" id="totalStudyTime">0</span>
+                                <span class="stat-label">Minutes Studied</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number" id="topicsCompleted">0</span>
+                                <span class="stat-label">Topics Completed</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number" id="learningStreak">0</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-settings">
+                            <h3>Learning Preferences</h3>
+                            <form id="profileForm" class="profile-form">
+                                <div class="form-group">
+                                    <label for="learningStyle">Learning Style:</label>
+                                    <select id="learningStyle" class="form-select">
+                                        <option value="visual">Visual</option>
+                                        <option value="auditory">Auditory</option>
+                                        <option value="kinesthetic">Kinesthetic</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="currentLevel">Current Level:</label>
+                                    <select id="currentLevel" class="form-select">
+                                        <option value="beginner">Beginner</option>
+                                        <option value="intermediate">Intermediate</option>
+                                        <option value="advanced">Advanced</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="learningGoals">Learning Goals:</label>
+                                    <textarea id="learningGoals" class="form-textarea" 
+                                              placeholder="What would you like to achieve?"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Save Preferences</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Modals -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="authModalTitle">Login</h3>
+                <button class="modal-close" id="closeAuthModal">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email:</label>
+                        <input type="email" id="loginEmail" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" class="form-input" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
+                </form>
+                
+                <!-- Signup Form -->
+                <form id="signupForm" class="auth-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="signupUsername">Username:</label>
+                        <input type="text" id="signupUsername" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email:</label>
+                        <input type="email" id="signupEmail" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password:</label>
+                        <input type="password" id="signupPassword" class="form-input" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/tutor.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+2025-09-02 21:25:09,885 - app - ERROR - Exception on /api/auth/register [POST]
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 47, in register
+    log_api_request(auth_bp.logger, request)
+                    ^^^^^^^^^^^^^^
+AttributeError: 'Blueprint' object has no attribute 'logger'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 102, in register
+    log_error(auth_bp.logger, e, "User registration failed")
+              ^^^^^^^^^^^^^^
+AttributeError: 'Blueprint' object has no attribute 'logger'
+2025-09-02 21:27:10,751 - app - ERROR - Error occurred: Registration validation error: {'username': ['Username already exists']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'username': ['Username already exists']}
+2025-09-03 14:29:31,789 - app - ERROR - Error occurred: Registration validation error: {'username': ['Username already exists']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'username': ['Username already exists']}
+2025-09-03 14:38:25,266 - app - ERROR - Error occurred: Registration validation error: {'username': ['Username already exists']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'username': ['Username already exists']}
+2025-09-03 14:38:53,771 - app - ERROR - Error occurred: Failed login attempt for email: vipinchaharjaa8@gmail.com
+NoneType: None
+2025-09-03 14:39:06,390 - app - ERROR - Error occurred: Failed login attempt for email: vipinchaharjaa8@gmail.com
+NoneType: None
+2025-09-03 14:39:23,206 - app - ERROR - Error occurred: Registration validation error: {'email': ['Email already registered']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'email': ['Email already registered']}
+2025-09-03 15:26:45,548 - app - ERROR - Error occurred: Failed login attempt for email: test1@gmail.com
+NoneType: None
+2025-09-03 15:35:42,766 - app - ERROR - Error occurred: Registration validation error: {'username': ['Username already exists']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'username': ['Username already exists']}
+2025-09-03 15:35:50,817 - app - ERROR - Error occurred: Registration validation error: {'username': ['Username already exists']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'username': ['Username already exists']}
+2025-09-03 16:36:35,537 - app - ERROR - Gemini AI CHAT_RESPONSE: FAILED - Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'
+2025-09-03 16:36:35,537 - app - ERROR - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: FAILED - Error: Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'
+2025-09-03 16:36:46,384 - app - ERROR - Gemini AI CHAT_RESPONSE: FAILED - Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'
+2025-09-03 16:36:46,384 - app - ERROR - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: FAILED - Error: Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'
+2025-09-03 16:37:42,516 - app - ERROR - Gemini AI CHAT_RESPONSE: FAILED - Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'
+2025-09-03 16:37:42,517 - app - ERROR - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: FAILED - Error: Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'

@@ -1,0 +1,422 @@
+2025-09-02 21:24:32,753 - app - INFO - Logging configuration completed
+2025-09-02 21:25:07,918 - app - INFO - Logging configuration completed
+2025-09-02 21:25:09,885 - app - ERROR - Exception on /api/auth/register [POST]
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 47, in register
+    log_api_request(auth_bp.logger, request)
+                    ^^^^^^^^^^^^^^
+AttributeError: 'Blueprint' object has no attribute 'logger'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\flask\app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\flask\app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ~^^^^^^^^^^^^^^^^^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\flask\app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\flask\app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 102, in register
+    log_error(auth_bp.logger, e, "User registration failed")
+              ^^^^^^^^^^^^^^
+AttributeError: 'Blueprint' object has no attribute 'logger'
+2025-09-02 21:26:29,828 - app - INFO - Logging configuration completed
+2025-09-02 21:26:31,795 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-02 21:26:32,354 - app - INFO - User 1 performed action: USER_REGISTERED - Details: {'username': 'testuser123', 'email': 'test@example.com'}
+2025-09-02 21:26:32,355 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: 201
+2025-09-02 21:26:32,364 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-02 21:26:32,731 - app - INFO - User 1 performed action: USER_LOGIN - Details: {'username': 'testuser123', 'email': 'test@example.com'}
+2025-09-02 21:26:32,731 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: 200
+2025-09-02 21:27:08,720 - app - INFO - Logging configuration completed
+2025-09-02 21:27:10,692 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-02 21:27:10,751 - app - ERROR - Error occurred: Registration validation error: {'username': ['Username already exists']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'username': ['Username already exists']}
+2025-09-02 21:27:51,102 - app - INFO - Logging configuration completed
+2025-09-02 21:27:53,081 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-02 21:27:53,851 - app - INFO - User 2 performed action: USER_REGISTERED - Details: {'username': 'testuser9818', 'email': 'test9818@example.com'}
+2025-09-02 21:27:53,854 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: 201
+2025-09-02 21:27:53,866 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-02 21:27:54,232 - app - INFO - User 2 performed action: USER_LOGIN - Details: {'username': 'testuser9818', 'email': 'test9818@example.com'}
+2025-09-02 21:27:54,233 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: 200
+2025-09-02 21:27:54,239 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-02 21:27:54,253 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-02 21:27:54,263 - app - INFO - API Request: POST /api/auth/refresh-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-02 21:27:54,265 - app - INFO - User 2 performed action: TOKEN_REFRESHED
+2025-09-02 21:27:54,266 - app - INFO - API Request: POST /api/auth/refresh-token - IP: 127.0.0.1 - Status: 200
+2025-09-02 21:27:54,275 - app - INFO - API Request: POST /api/auth/logout - IP: 127.0.0.1 - Status: Unknown
+2025-09-02 21:27:54,279 - app - INFO - User 2 performed action: USER_LOGOUT - Details: {'username': 'testuser9818'}
+2025-09-02 21:27:54,280 - app - INFO - API Request: POST /api/auth/logout - IP: 127.0.0.1 - Status: 200
+2025-09-02 21:36:20,189 - app - INFO - Logging configuration completed
+2025-09-03 10:09:11,449 - app - INFO - Logging configuration completed
+2025-09-03 10:10:43,420 - app - INFO - Logging configuration completed
+2025-09-03 10:10:45,269 - app - INFO - Logging configuration completed
+2025-09-03 10:17:55,012 - app - INFO - Logging configuration completed
+2025-09-03 14:23:11,971 - app - INFO - Logging configuration completed
+2025-09-03 14:23:13,622 - app - INFO - Logging configuration completed
+2025-09-03 14:25:04,998 - app - INFO - Logging configuration completed
+2025-09-03 14:25:06,544 - app - INFO - Logging configuration completed
+2025-09-03 14:28:05,156 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 14:28:05,696 - app - INFO - User 3 performed action: USER_REGISTERED - Details: {'username': 'ddd', 'email': 'vipinchaharjaa8@gmail.com'}
+2025-09-03 14:28:05,696 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: 201
+2025-09-03 14:28:06,094 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 14:28:06,545 - app - INFO - User 3 performed action: USER_LOGIN - Details: {'username': 'ddd', 'email': 'vipinchaharjaa8@gmail.com'}
+2025-09-03 14:28:06,546 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: 200
+2025-09-03 14:29:31,785 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 14:29:31,789 - app - ERROR - Error occurred: Registration validation error: {'username': ['Username already exists']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'username': ['Username already exists']}
+2025-09-03 14:38:22,915 - app - INFO - Logging configuration completed
+2025-09-03 14:38:24,356 - app - INFO - Logging configuration completed
+2025-09-03 14:38:25,232 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 14:38:25,266 - app - ERROR - Error occurred: Registration validation error: {'username': ['Username already exists']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'username': ['Username already exists']}
+2025-09-03 14:38:53,335 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 14:38:53,771 - app - ERROR - Error occurred: Failed login attempt for email: vipinchaharjaa8@gmail.com
+NoneType: None
+2025-09-03 14:39:05,962 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 14:39:06,390 - app - ERROR - Error occurred: Failed login attempt for email: vipinchaharjaa8@gmail.com
+NoneType: None
+2025-09-03 14:39:23,197 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 14:39:23,206 - app - ERROR - Error occurred: Registration validation error: {'email': ['Email already registered']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'email': ['Email already registered']}
+2025-09-03 14:41:28,337 - app - INFO - Logging configuration completed
+2025-09-03 14:43:30,150 - app - INFO - Logging configuration completed
+2025-09-03 14:44:36,153 - app - INFO - Logging configuration completed
+2025-09-03 14:44:37,900 - app - INFO - Logging configuration completed
+2025-09-03 14:49:02,012 - app - INFO - Logging configuration completed
+2025-09-03 14:49:17,509 - app - INFO - Logging configuration completed
+2025-09-03 14:52:47,750 - app - INFO - Logging configuration completed
+2025-09-03 14:52:49,242 - app - INFO - Logging configuration completed
+2025-09-03 15:06:54,211 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:06:54,661 - app - INFO - User 3 performed action: USER_LOGIN - Details: {'username': 'ddd', 'email': 'vipinchaharjaa8@gmail.com'}
+2025-09-03 15:06:54,662 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: 200
+2025-09-03 15:12:44,344 - app - INFO - Logging configuration completed
+2025-09-03 15:14:27,460 - app - INFO - Logging configuration completed
+2025-09-03 15:14:37,529 - app - INFO - Logging configuration completed
+2025-09-03 15:14:39,300 - app - INFO - Logging configuration completed
+2025-09-03 15:20:53,633 - app - INFO - Logging configuration completed
+2025-09-03 15:20:55,233 - app - INFO - Logging configuration completed
+2025-09-03 15:22:24,958 - app - INFO - Logging configuration completed
+2025-09-03 15:22:26,424 - app - INFO - Logging configuration completed
+2025-09-03 15:22:39,284 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:23:09,691 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:24:04,605 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:24:05,081 - app - INFO - User 4 performed action: USER_REGISTERED - Details: {'username': 'dhruv', 'email': 'test1@gmail.com'}
+2025-09-03 15:24:05,083 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: 201
+2025-09-03 15:24:05,506 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:24:05,930 - app - INFO - User 4 performed action: USER_LOGIN - Details: {'username': 'dhruv', 'email': 'test1@gmail.com'}
+2025-09-03 15:24:05,931 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: 200
+2025-09-03 15:24:30,632 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:24:31,073 - app - INFO - User 4 performed action: USER_LOGIN - Details: {'username': 'dhruv', 'email': 'test1@gmail.com'}
+2025-09-03 15:24:31,074 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: 200
+2025-09-03 15:26:45,031 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:26:45,548 - app - ERROR - Error occurred: Failed login attempt for email: test1@gmail.com
+NoneType: None
+2025-09-03 15:26:58,248 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:26:58,691 - app - INFO - User 4 performed action: USER_LOGIN - Details: {'username': 'dhruv', 'email': 'test1@gmail.com'}
+2025-09-03 15:26:58,691 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: 200
+2025-09-03 15:27:23,002 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:32:31,635 - app - INFO - Logging configuration completed
+2025-09-03 15:32:33,216 - app - INFO - Logging configuration completed
+2025-09-03 15:34:20,982 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:35:26,805 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:35:42,758 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:35:42,766 - app - ERROR - Error occurred: Registration validation error: {'username': ['Username already exists']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'username': ['Username already exists']}
+2025-09-03 15:35:50,811 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:35:50,817 - app - ERROR - Error occurred: Registration validation error: {'username': ['Username already exists']}
+Traceback (most recent call last):
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\backend\routes\auth.py", line 52, in register
+    data = schema.load(request.json or {})
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 722, in load
+    return self._do_load(
+           ~~~~~~~~~~~~~^
+        data, many=many, partial=partial, unknown=unknown, postprocess=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\GLA\SEMESTER_3\Skill_Cread\W2\venv\Lib\site-packages\marshmallow\schema.py", line 909, in _do_load
+    raise exc
+marshmallow.exceptions.ValidationError: {'username': ['Username already exists']}
+2025-09-03 15:36:00,032 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:36:00,442 - app - INFO - User 4 performed action: USER_LOGIN - Details: {'username': 'dhruv', 'email': 'test1@gmail.com'}
+2025-09-03 15:36:00,443 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: 200
+2025-09-03 15:37:50,478 - app - INFO - Logging configuration completed
+2025-09-03 15:37:52,125 - app - INFO - Logging configuration completed
+2025-09-03 15:38:10,456 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:39:18,706 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:39:19,148 - app - INFO - User 5 performed action: USER_REGISTERED - Details: {'username': 'test2', 'email': 'test2@gmail.com'}
+2025-09-03 15:39:19,149 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: 201
+2025-09-03 15:39:19,502 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:39:19,969 - app - INFO - User 5 performed action: USER_LOGIN - Details: {'username': 'test2', 'email': 'test2@gmail.com'}
+2025-09-03 15:39:19,970 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: 200
+2025-09-03 15:51:55,014 - app - INFO - Logging configuration completed
+2025-09-03 15:51:56,630 - app - INFO - Logging configuration completed
+2025-09-03 15:52:22,198 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:53:26,491 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:53:26,965 - app - INFO - User 6 performed action: USER_REGISTERED - Details: {'username': 'test3', 'email': 'test3@gmail.com'}
+2025-09-03 15:53:26,966 - app - INFO - API Request: POST /api/auth/register - IP: 127.0.0.1 - Status: 201
+2025-09-03 15:53:27,358 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:53:27,893 - app - INFO - User 6 performed action: USER_LOGIN - Details: {'username': 'test3', 'email': 'test3@gmail.com'}
+2025-09-03 15:53:27,893 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: 200
+2025-09-03 15:53:28,323 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 15:53:28,354 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 15:53:57,908 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:54:34,403 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:54:34,406 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 15:54:34,669 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 15:54:34,680 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 15:54:34,990 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 15:54:35,002 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 15:54:35,320 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 15:54:35,328 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 15:54:35,653 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 15:54:46,753 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:05:33,248 - app - INFO - Logging configuration completed
+2025-09-03 16:05:34,882 - app - INFO - Logging configuration completed
+2025-09-03 16:07:45,057 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:07:45,083 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:07:45,115 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:07:45,130 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:07:45,134 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:07:45,142 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:07:45,461 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:07:45,470 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:07:45,775 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:08:26,449 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:08:26,453 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:08:26,517 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:08:26,526 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:08:26,549 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:08:26,559 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:08:26,834 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:08:26,844 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:08:26,882 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:08:36,649 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:14:49,853 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:14:49,857 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:14:49,911 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:14:49,921 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:14:49,929 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:14:49,944 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:14:50,260 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:14:50,267 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:14:50,594 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:14:57,840 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:15:58,105 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:15:58,108 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:15:58,404 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:15:58,414 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:15:58,721 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:15:58,728 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:15:59,038 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:15:59,056 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:15:59,373 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:16:07,107 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:16:07,110 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:16:07,357 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:16:07,375 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:16:07,690 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:16:07,700 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:16:08,007 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:16:08,014 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:16:08,342 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:22:08,377 - app - INFO - Logging configuration completed
+2025-09-03 16:22:09,912 - app - INFO - Logging configuration completed
+2025-09-03 16:23:12,701 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:23:12,773 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:23:12,780 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:23:12,783 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:23:12,789 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:23:12,807 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:23:13,136 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:23:13,147 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:23:13,387 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:30:07,080 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:31:57,458 - app - INFO - Logging configuration completed
+2025-09-03 16:31:59,135 - app - INFO - Logging configuration completed
+2025-09-03 16:32:05,490 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:32:05,545 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:32:05,551 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:32:05,585 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:32:05,591 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:32:05,609 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:32:05,932 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:32:05,942 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:32:06,257 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:32:10,815 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:32:14,268 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:32:24,536 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:32:28,703 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:35:29,899 - app - INFO - Logging configuration completed
+2025-09-03 16:35:31,625 - app - INFO - Logging configuration completed
+2025-09-03 16:36:07,680 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:36:07,727 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:36:07,745 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:36:07,746 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:36:07,751 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:36:07,763 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:36:08,045 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:36:08,054 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:36:08,086 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:36:19,331 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:36:19,372 - app - INFO - User 6 performed action: SESSION_STARTED - Details: {'session_id': '310931f7_20250903_1106', 'course_id': 1, 'topic': 'General Discussion'}
+2025-09-03 16:36:19,373 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: 201
+2025-09-03 16:36:35,514 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:36:35,537 - app - ERROR - Gemini AI CHAT_RESPONSE: FAILED - Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'
+2025-09-03 16:36:35,537 - app - ERROR - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: FAILED - Error: Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'
+2025-09-03 16:36:35,544 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:36:46,364 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:36:46,384 - app - ERROR - Gemini AI CHAT_RESPONSE: FAILED - Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'
+2025-09-03 16:36:46,384 - app - ERROR - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: FAILED - Error: Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'
+2025-09-03 16:36:46,391 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:37:42,482 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:37:42,516 - app - ERROR - Gemini AI CHAT_RESPONSE: FAILED - Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'
+2025-09-03 16:37:42,517 - app - ERROR - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: FAILED - Error: Failed to generate chat response: module 'google.generativeai' has no attribute 'GenerativeModel'
+2025-09-03 16:37:42,526 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:39:58,825 - app - INFO - Logging configuration completed
+2025-09-03 16:40:02,324 - app - INFO - Logging configuration completed
+2025-09-03 16:40:20,575 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:40:20,621 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:40:20,628 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:40:20,631 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:40:20,676 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:40:20,683 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:40:20,697 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:40:20,713 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:40:21,325 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:40:26,743 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:40:26,795 - app - INFO - User 6 performed action: SESSION_STARTED - Details: {'session_id': '41370bf9_20250903_1110', 'course_id': 3, 'topic': 'General Discussion'}
+2025-09-03 16:40:26,796 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: 201
+2025-09-03 16:40:38,188 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:52:44,197 - app - INFO - Logging configuration completed
+2025-09-03 16:52:46,065 - app - INFO - Logging configuration completed
+2025-09-03 16:53:00,873 - app - INFO - Logging configuration completed
+2025-09-03 16:53:07,456 - app - INFO - Logging configuration completed
+2025-09-03 16:54:52,059 - app - INFO - Logging configuration completed
+2025-09-03 16:54:53,762 - app - INFO - Logging configuration completed
+2025-09-03 16:56:34,829 - app - INFO - Logging configuration completed
+2025-09-03 16:56:36,930 - app - INFO - Logging configuration completed
+2025-09-03 16:56:49,933 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:56:49,988 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:56:49,997 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:56:50,001 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 16:56:50,005 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:56:50,021 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:56:50,026 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 16:56:50,035 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 16:56:50,725 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:56:57,199 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:56:57,285 - app - INFO - User 6 performed action: SESSION_STARTED - Details: {'session_id': 'c5edb368_20250903_1126', 'course_id': 3, 'topic': 'General Discussion'}
+2025-09-03 16:56:57,286 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: 201
+2025-09-03 16:57:01,185 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 16:57:13,247 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 16:57:13,248 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 16:57:13,262 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 17:01:05,626 - app - INFO - Logging configuration completed
+2025-09-03 17:01:07,407 - app - INFO - Logging configuration completed
+2025-09-03 17:01:34,957 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 17:01:35,023 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 17:01:35,035 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 17:01:35,039 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 17:01:35,084 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 17:01:35,091 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 17:01:35,103 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 17:01:35,124 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 17:01:35,747 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 17:01:45,705 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 17:01:45,850 - app - INFO - User 6 performed action: SESSION_STARTED - Details: {'session_id': '098e485e_20250903_1131', 'course_id': 1, 'topic': 'General Discussion'}
+2025-09-03 17:01:45,852 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: 201
+2025-09-03 17:01:49,217 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 17:01:52,447 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 17:01:52,448 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 17:01:52,460 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 17:02:16,720 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 17:02:18,749 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 17:02:18,752 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 17:02:18,766 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 17:03:00,519 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 17:03:02,597 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 17:03:02,598 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 17:03:02,613 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 17:03:16,022 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 17:03:16,028 - app - INFO - API Request: GET /api/auth/verify-token - IP: 127.0.0.1 - Status: 200
+2025-09-03 17:03:16,317 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 17:03:16,328 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 17:03:16,638 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 17:03:16,653 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 17:03:16,964 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 17:03:16,979 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 17:03:17,295 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 17:03:29,881 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 17:03:31,613 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 17:03:31,615 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 17:03:31,645 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 17:03:38,067 - app - INFO - API Request: POST /api/auth/logout - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 17:03:38,070 - app - INFO - User 6 performed action: USER_LOGOUT - Details: {'username': 'test3'}
+2025-09-03 17:03:38,070 - app - INFO - API Request: POST /api/auth/logout - IP: 127.0.0.1 - Status: 200
