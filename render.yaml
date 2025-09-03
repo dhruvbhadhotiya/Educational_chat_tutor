@@ -1,0 +1,43 @@
+services:
+  # Backend API Service
+  - type: web
+    name: ai-tutor-backend
+    env: python
+    buildCommand: ./build.sh
+    startCommand: ./start.sh
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false  # Set this manually in Render dashboard
+      - key: FLASK_ENV
+        value: development
+      - key: DATABASE_URL
+        value: sqlite:///tutor_dev.db
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
+    autoDeploy: false
+
+  # Frontend Static Site
+  - type: static
+    name: ai-tutor-frontend
+    buildCommand: echo "No build needed for static frontend"
+    staticPublishPath: ./frontend
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: ai-tutor-backend
+          property: host

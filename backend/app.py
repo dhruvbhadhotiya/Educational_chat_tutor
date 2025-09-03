@@ -39,7 +39,12 @@ def create_app(config_name='development'):
     # Set up CORS
     CORS(app, resources={
         r"/api/*": {
-            "origins": ["http://localhost:8000", "http://127.0.0.1:8000"],
+            "origins": [
+                "http://localhost:8000", 
+                "http://127.0.0.1:8000",
+                "https://ai-tutor-frontend.onrender.com",
+                "https://*.onrender.com"
+            ],
             "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
             "allow_headers": ["Content-Type", "Authorization"]
         }

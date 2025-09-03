@@ -420,3 +420,44 @@ marshmallow.exceptions.ValidationError: {'username': ['Username already exists']
 2025-09-03 17:03:38,067 - app - INFO - API Request: POST /api/auth/logout - IP: 127.0.0.1 - Status: Unknown
 2025-09-03 17:03:38,070 - app - INFO - User 6 performed action: USER_LOGOUT - Details: {'username': 'test3'}
 2025-09-03 17:03:38,070 - app - INFO - API Request: POST /api/auth/logout - IP: 127.0.0.1 - Status: 200
+2025-09-03 18:27:35,662 - app - INFO - Logging configuration completed
+2025-09-03 18:27:37,342 - app - INFO - Logging configuration completed
+2025-09-03 18:28:59,037 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:29:13,272 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:29:13,743 - app - INFO - User 6 performed action: USER_LOGIN - Details: {'username': 'test3', 'email': 'test3@gmail.com'}
+2025-09-03 18:29:13,744 - app - INFO - API Request: POST /api/auth/login - IP: 127.0.0.1 - Status: 200
+2025-09-03 18:29:14,189 - app - INFO - API Request: GET /api/profile - IP: 127.0.0.1 - Status: 6
+2025-09-03 18:29:14,217 - app - INFO - User 6 performed action: profile_viewed
+2025-09-03 18:29:18,952 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:29:37,637 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:29:42,695 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 18:29:42,696 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 18:29:42,720 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 18:29:58,595 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:29:58,662 - app - INFO - User 6 performed action: SESSION_STARTED - Details: {'session_id': 'dfca3a99_20250903_1259', 'course_id': 3, 'topic': 'General Discussion'}
+2025-09-03 18:29:58,663 - app - INFO - API Request: POST /api/tutor/session/start - IP: 127.0.0.1 - Status: 201
+2025-09-03 18:30:11,364 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:30:13,156 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 18:30:13,157 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 18:30:13,175 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 18:30:34,589 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:30:36,811 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 18:30:36,813 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 18:30:36,829 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 18:31:02,130 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:31:03,509 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 18:31:03,510 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 18:31:03,526 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 18:32:16,666 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:32:18,307 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 18:32:18,309 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 18:32:18,326 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 18:32:29,674 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:32:31,137 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 18:32:31,138 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 18:32:31,153 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200
+2025-09-03 18:32:57,882 - app - INFO - API Request: GET /api/courses - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:33:16,237 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: Unknown
+2025-09-03 18:33:18,017 - app - INFO - Gemini AI CHAT_RESPONSE: SUCCESS
+2025-09-03 18:33:18,018 - app - INFO - AI Interaction - User: 6, Type: CHAT_RESPONSE, Status: SUCCESS
+2025-09-03 18:33:18,035 - app - INFO - API Request: POST /api/tutor/chat - IP: 127.0.0.1 - Status: 200

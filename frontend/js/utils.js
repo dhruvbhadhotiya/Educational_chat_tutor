@@ -4,7 +4,9 @@
 
 // Configuration
 const CONFIG = {
-    API_BASE_URL: 'http://localhost:5000/api',
+    API_BASE_URL: window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+        ? 'http://localhost:5000/api' 
+        : 'https://ai-tutor-backend.onrender.com/api',
     TOAST_DURATION: 5000,
     TYPING_DELAY: 100,
     MAX_RETRIES: 3,
